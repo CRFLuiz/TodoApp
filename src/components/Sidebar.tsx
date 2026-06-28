@@ -4,6 +4,7 @@ import {
   AccessTimeFilledRounded,
   AddRounded,
   AdjustRounded,
+  BarChart,
   BugReportRounded,
   CategoryRounded,
   DeleteForeverRounded,
@@ -293,6 +294,12 @@ export const ProfileSidebar = () => {
         <MenuLink to="/transfer">
           <StyledMenuItem onClick={handleClose}>
             <GetAppRounded /> &nbsp; Transfer
+          </StyledMenuItem>
+        </MenuLink>
+
+        <MenuLink to="/stats">
+          <StyledMenuItem onClick={handleClose}>
+            <BarChart /> &nbsp; Statistics
           </StyledMenuItem>
         </MenuLink>
 
