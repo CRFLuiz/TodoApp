@@ -1,5 +1,6 @@
 import {
   AddRounded,
+  BarChart,
   CategoryRounded,
   GetAppRounded,
   PersonRounded,
@@ -52,8 +53,11 @@ export const BottomNav = (): JSX.Element | null => {
         case "/transfer":
           setValue(3);
           break;
-        case "/user":
+        case "/stats":
           setValue(4);
+          break;
+        case "/user":
+          setValue(5);
           break;
         case "/":
           setValue(0);
@@ -119,6 +123,11 @@ export const BottomNav = (): JSX.Element | null => {
           onClick={() => n("transfer")}
           label="Transfer"
           icon={<GetAppRounded sx={{ fontSize: smallIconSize }} />}
+        />
+        <NavigationButton
+          onClick={() => n("/stats")}
+          label="Stats"
+          icon={<BarChart sx={{ fontSize: smallIconSize }} />}
         />
         <NavigationButton
           onClick={() => n("user")}
