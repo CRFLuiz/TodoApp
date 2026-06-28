@@ -1,5 +1,5 @@
 import { Dispatch, ReactNode, SetStateAction, createContext } from "react";
-import type { Category, SortOption, UUID } from "../types/user";
+import type { Category, Priority, SortOption, UUID } from "../types/user";
 
 interface TaskState {
   selectedTaskId: UUID | null;
@@ -13,6 +13,7 @@ interface TaskState {
   sortOption: SortOption;
   sortAnchorEl: null | HTMLElement;
   moveMode: boolean;
+  priorityFilter: Priority | null;
 }
 
 interface TaskActions {
@@ -32,6 +33,7 @@ interface TaskActions {
   setSortOption: (option: SortOption) => void;
   setSortAnchorEl: Dispatch<SetStateAction<null | HTMLElement>>;
   setMoveMode: Dispatch<SetStateAction<boolean>>;
+  setPriorityFilter: (priority: Priority | null) => void;
   updateCategory: (category: Partial<Category>) => void;
 }
 

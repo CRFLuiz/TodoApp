@@ -37,6 +37,8 @@ export interface User {
 /**
  * Represents a task in the application.
  */
+export type Priority = "high" | "medium" | "low";
+
 export interface Task {
   id: UUID;
   done: boolean;
@@ -57,6 +59,7 @@ export interface Task {
    * Optional numeric position for drag-and-drop (for p2p sync)
    */
   position?: number;
+  priority?: Priority;
 }
 
 /**

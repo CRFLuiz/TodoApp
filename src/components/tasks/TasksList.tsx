@@ -18,6 +18,8 @@ import {
   DialogContent,
   IconButton,
   InputAdornment,
+  MenuItem,
+  Select,
   Tooltip,
 } from "@mui/material";
 import { useCallback, useContext, useEffect, useMemo, useState, memo, useRef } from "react";
@@ -28,7 +30,7 @@ import { useResponsiveDisplay } from "../../hooks/useResponsiveDisplay";
 import { useStorageState } from "../../hooks/useStorageState";
 import { DialogBtn } from "../../styles";
 import { ColorPalette } from "../../theme/themeConfig";
-import type { Category, Task, UUID } from "../../types/user";
+import type { Category, Priority, Task, UUID } from "../../types/user";
 import { getFontColor, showToast } from "../../utils";
 import {
   NoTasks,
@@ -101,6 +103,8 @@ export const TasksList: React.FC = () => {
     sortOption,
     moveMode,
     setMoveMode,
+    priorityFilter,
+    setPriorityFilter,
   } = useContext(TaskContext);
   const open = Boolean(anchorEl);
 
@@ -190,6 +194,13 @@ export const TasksList: React.FC = () => {
       unpinnedTasks = unpinnedTasks.filter(searchFilter);
       pinnedTasks = pinnedTasks.filter(searchFilter);
 
+      // Filter tasks based on the selected priority
+      if (priorityFilter) {
+        const priorityFilterFn = (task: Task) => task.priority === priorityFilter;
+        unpinnedTasks = unpinnedTasks.filter(priorityFilterFn);
+        pinnedTasks = pinnedTasks.filter(priorityFilterFn);
+      }
+
       // Sort tasks based on the selected sort option
       const sortTasks = (tasks: Task[]) => {
         switch (sortOption) {
@@ -230,7 +241,7 @@ export const TasksList: React.FC = () => {
 
       return [...pinnedTasks, ...unpinnedTasks];
     },
-    [search, selectedCatId, user.settings?.doneToBottom, sortOption],
+    [search, selectedCatId, user.settings?.doneToBottom, sortOption, priorityFilter],
   );
 
   const orderedTasks = useMemo(() => reorderTasks(user.tasks), [user.tasks, reorderTasks]);
@@ -449,6 +460,19 @@ export const TasksList: React.FC = () => {
                 }}
               />
               <TaskSort />
+              <Select
+                value={priorityFilter || ""}
+                onChange={(e) => setPriorityFilter((e.target.value as Priority) || null)}
+                displayEmpty
+                size="small"
+                sx={{ minWidth: 120, color: "white" }}
+                disabled={moveMode}
+              >
+                <MenuItem value="">Todas</MenuItem>
+                <MenuItem value="high">Alta</MenuItem>
+                <MenuItem value="medium">Média</MenuItem>
+                <MenuItem value="low">Baixa</MenuItem>
+              </Select>
             </DisabledThemeProvider>
           </Box>
         )}
