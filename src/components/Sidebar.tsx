@@ -1,4 +1,4 @@
-import { keyframes, useTheme } from "@emotion/react";
+import { keyframes } from "@emotion/react";
 import styled from "@emotion/styled";
 import {
   AccessTimeFilledRounded,
@@ -6,6 +6,7 @@ import {
   AdjustRounded,
   BugReportRounded,
   CategoryRounded,
+  DarkModeRounded,
   DeleteForeverRounded,
   DownloadDoneRounded,
   Favorite,
@@ -16,6 +17,7 @@ import {
   InstallDesktopRounded,
   InstallMobileRounded,
   IosShareRounded,
+  LightModeRounded,
   Logout,
   PhoneIphoneRounded,
   PhonelinkRounded,
@@ -43,6 +45,7 @@ import { defaultUser } from "../constants/defaultUser";
 import { UserContext } from "../contexts/UserContext";
 import { fetchBMCInfo } from "../services/bmcApi";
 import { fetchGitHubInfo } from "../services/githubApi";
+import { useDarkModeToggle } from "../hooks/useDarkModeToggle";
 import { DialogBtn, UserAvatar, pulseAnimation, reduceMotion, ring } from "../styles";
 import { ColorPalette } from "../theme/themeConfig";
 import {
@@ -67,7 +70,7 @@ export const ProfileSidebar = () => {
 
   const [bmcSupporters, setBmcSupporters] = useState<number | null>(null);
 
-  const theme = useTheme();
+  const { isDark, toggleDarkMode } = useDarkModeToggle();
   const n = useNavigate();
 
   useEffect(() => {
@@ -407,6 +410,16 @@ export const ProfileSidebar = () => {
           sx={{ color: "#ff4040 !important" }}
         >
           <Logout className="LogoutIcon" /> &nbsp; Logout
+        </StyledMenuItem>
+
+        <StyledMenuItem
+          tabIndex={0}
+          onClick={() => {
+            toggleDarkMode();
+            handleClose();
+          }}
+        >
+          {isDark ? <LightModeRounded /> : <DarkModeRounded />} &nbsp; {isDark ? "Light Mode" : "Dark Mode"}
         </StyledMenuItem>
 
         <ProfileOptionsBottom>
