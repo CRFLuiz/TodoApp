@@ -11,6 +11,9 @@ import { ColorPalette } from "../theme/themeConfig";
 type CustomToastType = "warning" | "info";
 type ExtendedToastType = CustomToastType | ToastType;
 
+// Extra toast kinds beyond react-hot-toast's built-ins (success/error/loading/blank);
+// each needs its own icon + border color below.
+
 interface CustomTypeConfig {
   icon: Renderable;
   borderColor: Property.BorderColor;
