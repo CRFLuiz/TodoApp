@@ -1,6 +1,12 @@
 import { useRef, memo, useContext } from "react";
 import { Emoji } from "emoji-picker-react";
-import { DoneRounded, PushPinRounded, Link, DragIndicatorRounded } from "@mui/icons-material";
+import {
+  DoneRounded,
+  PushPinOutlined,
+  PushPinRounded,
+  Link,
+  DragIndicatorRounded,
+} from "@mui/icons-material";
 import { Tooltip } from "@mui/material";
 import type { Task, UUID } from "../../types/user";
 import {
@@ -21,6 +27,7 @@ import {
   SharedByContainer,
   TaskActionsContainer,
   DragHandle,
+  PinTaskButton,
 } from "./tasks.styled";
 import { calculateDateDifference, formatDate, getFontColor, systemInfo } from "../../utils";
 import { RenderTaskDescription } from "./RenderTaskDescription";
@@ -62,7 +69,7 @@ export const TaskItem = memo(
     blur,
     textHighlighter = (text) => text,
   }: TaskItemProps & { draggingId?: string; draggingHeight?: number }) => {
-    const { user } = useContext(UserContext);
+    const { user, setUser } = useContext(UserContext);
     const { settings } = user;
     const { moveMode } = useContext(TaskContext);
 
@@ -91,6 +98,15 @@ export const TaskItem = memo(
       } else {
         onSelect?.(taskId);
       }
+    };
+
+    const handleTogglePin = () => {
+      setUser((prevUser) => ({
+        ...prevUser,
+        tasks: prevUser.tasks.map((t) =>
+          t.id === task.id ? { ...t, pinned: !t.pinned, lastSave: new Date() } : t,
+        ),
+      }));
     };
 
     if (!task) {
@@ -244,7 +260,23 @@ export const TaskItem = memo(
             </TaskCategoriesContainer>
           )}
         </TaskInfo>
-        <TaskActionsContainer>{actions}</TaskActionsContainer>
+        <TaskActionsContainer>
+          <Tooltip title={task.pinned ? "Unpin task" : "Pin task"} placement="top">
+            <PinTaskButton
+              taskColor={task.color}
+              size="small"
+              aria-label={task.pinned ? "Unpin task" : "Pin task"}
+              onClick={handleTogglePin}
+            >
+              {task.pinned ? (
+                <PushPinRounded fontSize="small" />
+              ) : (
+                <PushPinOutlined fontSize="small" />
+              )}
+            </PinTaskButton>
+          </Tooltip>
+          {actions}
+        </TaskActionsContainer>
       </TaskContainer>
     );
   },

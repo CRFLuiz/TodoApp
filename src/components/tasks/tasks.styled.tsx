@@ -371,7 +371,23 @@ export const RingAlarm = styled(Alarm)<{ animate?: boolean }>`
   ${({ theme }) => reduceMotion(theme)}
 `;
 
+/**
+ * Styled wrapper for the interactive pin/unpin toggle button on a task item.
+ * Color contrast is derived from the task's background color so the icon stays legible
+ * against any task color, matching the existing `TaskMenuButton` pattern.
+ * The custom `taskColor` prop is not forwarded to the underlying DOM element via
+ * emotion's `shouldForwardProp` config, which is required because the wrapped
+ * `IconButton` does not filter custom props on its own.
+ */
+export const PinTaskButton = styled(IconButton, {
+  shouldForwardProp: (prop) => prop !== "taskColor",
+})<{ taskColor: string }>`
+  color: ${({ taskColor }) => getFontColor(taskColor)};
+`;
+
 export const TaskActionsContainer = styled.div`
+  display: flex;
+  align-items: center;
   @media print {
     display: none;
   }
