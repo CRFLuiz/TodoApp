@@ -57,6 +57,10 @@ export interface Task {
    * Optional numeric position for drag-and-drop (for p2p sync)
    */
   position?: number;
+  /**
+   * Whether the task has been archived (only applicable for done tasks)
+   */
+  archived?: boolean;
 }
 
 /**

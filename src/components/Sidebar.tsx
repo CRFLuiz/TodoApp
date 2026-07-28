@@ -4,6 +4,7 @@ import {
   AccessTimeFilledRounded,
   AddRounded,
   AdjustRounded,
+  ArchiveRounded,
   BugReportRounded,
   CategoryRounded,
   DeleteForeverRounded,
@@ -287,6 +288,12 @@ export const ProfileSidebar = () => {
         <MenuLink to="/purge">
           <StyledMenuItem onClick={handleClose}>
             <DeleteForeverRounded /> &nbsp; Purge Tasks
+          </StyledMenuItem>
+        </MenuLink>
+
+        <MenuLink to="/archived">
+          <StyledMenuItem onClick={handleClose}>
+            <ArchiveRounded /> &nbsp; Arquivadas
           </StyledMenuItem>
         </MenuLink>
 

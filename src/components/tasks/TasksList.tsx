@@ -233,7 +233,9 @@ export const TasksList: React.FC = () => {
     [search, selectedCatId, user.settings?.doneToBottom, sortOption],
   );
 
-  const orderedTasks = useMemo(() => reorderTasks(user.tasks), [user.tasks, reorderTasks]);
+  // Filter out archived tasks from the main list
+  const activeTasks = useMemo(() => user.tasks.filter((task) => !task.archived), [user.tasks]);
+  const orderedTasks = useMemo(() => reorderTasks(activeTasks), [activeTasks, reorderTasks]);
 
   const confirmDeleteTask = () => {
     if (!selectedTaskId) {
