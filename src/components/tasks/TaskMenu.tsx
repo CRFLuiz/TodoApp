@@ -1,5 +1,6 @@
 import styled from "@emotion/styled";
 import {
+  ArchiveRounded,
   Cancel,
   Close,
   ContentCopy,
@@ -141,6 +142,28 @@ export const TaskMenu = () => {
     }
   };
 
+  const handleArchive = () => {
+    // Archives the selected task (only available for done tasks)
+    if (selectedTaskId && selectedTask.done) {
+      handleCloseMoreMenu();
+      const updatedTasks = tasks.map((task) => {
+        if (task.id === selectedTaskId) {
+          return { ...task, archived: true, lastSave: new Date() };
+        }
+        return task;
+      });
+      setUser((prevUser) => ({
+        ...prevUser,
+        tasks: updatedTasks,
+      }));
+      showToast(
+        <div>
+          Archived task: <b translate="no">{selectedTask.name}</b>
+        </div>,
+      );
+    }
+  };
+
   //https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis
   const handleReadAloud = () => {
     const voices = window.speechSynthesis.getVoices() ?? [];
@@ -268,6 +291,14 @@ export const TaskMenu = () => {
       <PushPinRounded sx={{ textDecoration: "line-through" }} />
       &nbsp; {selectedTask.pinned ? "Unpin" : "Pin"}
     </StyledMenuItem>,
+
+    ...(selectedTask.done && !selectedTask.archived
+      ? [
+          <StyledMenuItem key="archive" onClick={handleArchive}>
+            <ArchiveRounded /> &nbsp; Archive
+          </StyledMenuItem>,
+        ]
+      : []),
 
     ...(multipleSelectedTasks.length === 0
       ? [
